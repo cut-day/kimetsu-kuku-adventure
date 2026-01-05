@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鬼滅の刃の九九な冒険</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">鬼滅の刃の九九な冒険</h1>
+            <p class="subtitle">〜全集中！九九の呼吸〜</p>
+            <div class="music-controls">
+                <button id="music-toggle" class="music-button">🎵 音楽ON</button>
+                <audio id="background-music" loop>
+                    <source src="audio/music.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+        </header>
+
+        <!-- スタート画面 -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <div class="welcome-message">
+                    <h2>君の名前を教えてくれ、冒険者よ！</h2>
+                    <p>鬼滅の刃のキャラクターたちと一緒に九九を学ぼう！</p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="username" class="username-input" placeholder="君の名前を入力してくれ..." maxlength="20">
+                    <button id="start-btn" class="start-button">冒険開始！</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ゲーム画面 -->
+        <div id="game-screen" class="screen">
+            <div class="game-content">
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <span class="stat-label">冒険者:</span>
+                        <span id="player-name" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">正解数:</span>
+                        <span id="score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">問題数:</span>
+                        <span id="total-questions" class="stat-value">0</span>
+                    </div>
+                </div>
+
+                <div class="character-section">
+                    <div id="character-name" class="character-name">-</div>
+                    <div id="character-image-container" class="character-image-container">
+                        <img id="character-image" class="character-image" src="" alt="キャラクター画像" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="question-section">
+                    <div id="question-text" class="question-text">問題を読み込み中...</div>
+                </div>
+
+                <div class="answer-section">
+                    <input type="number" id="answer-input" class="answer-input" placeholder="答えを入力..." min="1" max="81">
+                    <button id="submit-btn" class="submit-button">答える！</button>
+                </div>
+
+                <div id="feedback-section" class="feedback-section hidden">
+                    <div id="feedback-text" class="feedback-text"></div>
+                    <button id="next-btn" class="next-button">次の問題へ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
